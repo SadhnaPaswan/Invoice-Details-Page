@@ -9,7 +9,10 @@ connectDB();
 
 const app = express();
 
-app.use(cors());
+
+app.use(cors({
+  origin: 'https://invoice-details-page2.onrender.com' // Aapka Render frontend URL
+}));
 app.use(express.json());
 
 app.use("/api/invoices", invoiceRoutes);
